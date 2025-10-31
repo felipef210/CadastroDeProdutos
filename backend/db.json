@@ -1,0 +1,36 @@
+{
+  "produtos": [
+    {
+      "nome": "Notebook Dell Inspiron",
+      "descricao": "Core i7, 16GB RAM, 512GB SSD",
+      "categoria": "Eletrônicos",
+      "preco": 4599,
+      "estoque": 15,
+      "id": "wl90er"
+    },
+    {
+      "id": "abcd878",
+      "nome": "Mouse Logitech MX Master",
+      "descricao": "Mouse sem fio ergonômico",
+      "categoria": "Periféricos",
+      "preco": 349.9,
+      "estoque": 42
+    },
+    {
+      "nome": "Teclado Mecânico Keychron",
+      "descricao": "RGB, Switch Blue",
+      "categoria": "Periféricos",
+      "preco": 699,
+      "estoque": 8,
+      "id": "xh97jr"
+    },
+    {
+      "id": "8hjp9x",
+      "nome": "Monitor LG UltraWide 34\"",
+      "descricao": "4K, 144hz, IPS",
+      "categoria": "Monitores",
+      "preco": 2899,
+      "estoque": 0
+    }
+  ]
+}

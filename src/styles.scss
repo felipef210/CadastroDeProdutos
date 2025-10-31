@@ -1,1 +1,36 @@
 /* You can add global styles to this file, and also import other style files */
+@use '@angular/material' as mat;
+@import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap');
+
+:root {
+  @include mat.dialog-overrides((
+    container-color: #050A12,
+    subhead-size: 1.2rem,
+    subhead-color: white,
+    supporting-text-color: #94A3B8,
+    container-shape: 1rem
+  ));
+
+  @include mat.form-field-overrides((
+    outlined-container-shape: .4rem,
+    outlined-outline-color: #94A3B8,
+    outlined-input-text-color: white,
+    outlined-label-text-color: white,
+    outlined-hover-label-text-color: white,
+    outlined-hover-outline-color: #94A3B8,
+    outlined-focus-outline-color: #94A3B8,
+    outlined-input-text-placeholder-color: #94A3B8
+  ));
+
+  @include mat.select-overrides((
+    panel-background-color: #050A12,
+  ));
+}
+
+* {
+    font-family: "Inter", sans-serif;
+    margin: 0;
+    padding: 0;
+}
+html, body { height: 100%; }
+body { margin: 0; font-family: Roboto, "Helvetica Neue", sans-serif; }

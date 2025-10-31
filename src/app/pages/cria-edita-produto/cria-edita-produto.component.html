@@ -1,0 +1,73 @@
+<section class="pagina">
+    <header>
+        <a class="pagina__btn-voltar" routerLink="/lista-produtos">
+            <mat-icon>arrow_back</mat-icon>
+            Voltar
+        </a>
+        <h1 class="pagina__titulo">{{ titulo }}</h1>
+        <h3 class="pagina__subtitulo">{{ subtitulo }}</h3>
+    </header>
+
+    <main class="principal">
+        <form [formGroup]="form" (ngSubmit)="saveChanges()" class="form">
+            <mat-form-field class="full-input" appearance="outline">
+                <mat-label>Nome do produto</mat-label>
+                <input matInput placeholder="Nome do produto" formControlName="nome">
+                <mat-error>O nome do produto é obrigatório</mat-error>
+            </mat-form-field><br>
+
+            <mat-form-field appearance="outline" class="full-input">
+                <mat-label>Descrição</mat-label>
+                <textarea matInput placeholder="Descrição..." formControlName="descricao"></textarea>
+            </mat-form-field><br>
+
+            <div class="input-inline">
+                <mat-form-field appearance="outline" class="select">
+                    <mat-label>Selecione uma categoria</mat-label>
+                    <mat-select formControlName="categoria">
+                        <mat-option value="Eletrônicos">Eletrônicos</mat-option>
+                        <mat-option value="Periféricos">Periféricos</mat-option>
+                        <mat-option value="Monitores">Monitores</mat-option>
+                    </mat-select>
+                    <mat-error>Selecione uma categoria</mat-error>
+                </mat-form-field>
+
+                <mat-form-field appearance="outline">
+                    <mat-label>Preço (R$)</mat-label>
+                    <input matInput placeholder="0,00" formControlName="preco">
+                    <mat-icon matSuffix>attach_money</mat-icon>
+
+                    @if (form.get('preco')?.hasError('required')) {
+                        <mat-error>Insira o preço do produto.</mat-error>
+                    }
+
+                    @else if (form.get('preco')?.hasError('caracterInvalido')) {
+                        <mat-error>Formato de preço inválido, insira um número.</mat-error>
+                    }
+                </mat-form-field><br>
+            </div>
+
+            <mat-form-field appearance="outline" class="full-input">
+                <mat-label>Quantidade em estoque</mat-label>
+                <input matInput placeholder="0" formControlName="estoque">
+                <mat-icon matSuffix>inventory_2</mat-icon>
+
+                @if (form.get('estoque')?.hasError('required')) {
+                    <mat-error>Insira a quantidade em estoque.</mat-error>
+                }
+
+                @else if (form.get('estoque')?.hasError('inteiro')) {
+                    <mat-error>Quantidade de produtos inválida, insira um número inteiro.</mat-error>
+                }
+            </mat-form-field>
+
+            <div class="form__acoes">
+                <button [disabled]="form.invalid">
+                    <img src="save.png" alt="Icone de salvar"/>
+                    Cadastrar produto
+                </button>
+                <a routerLink="/lista-produtos">Cancelar</a>
+            </div>
+        </form>
+    </main>
+</section>

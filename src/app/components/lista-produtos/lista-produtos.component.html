@@ -1,0 +1,36 @@
+<section> 
+    <table class="tabela">
+        <thead>
+            <tr>
+                <th>Produto</th>
+                <th>Categoria</th>
+                <th>Preço</th>
+                <th>Estoque</th>
+                <th class="coluna-acoes">Ações</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            @for (produto of produtosFiltrados; track produto.id) {
+                <tr class="tabea__linha">
+                    <td>
+                        <p>{{ produto.nome }}</p>
+                        <p class="tabela__produto-descricao">{{ produto.descricao }}</p>
+                    </td>
+
+                    <td>{{ produto.categoria }}</td>
+
+                    <td>{{ produto.preco | currency: 'BRL' : 'symbol' : '1.2-2' }}</td>
+
+                    <td>{{ produto.estoque > 0 ? produto.estoque : 'Esgotado' }}</td>
+
+                    <td class="coluna-acoes">
+                        <a [routerLink]="['/edita-produtos', produto.id]"><span class="bxs--edit"></span></a>
+                        <button mat-icon-button (click)="openDialog(produto.id)"><span class="line-md--trash"></span></button>
+                    </td>
+                </tr>
+            }
+            
+        </tbody>
+    </table>
+</section>

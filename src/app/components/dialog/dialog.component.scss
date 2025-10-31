@@ -1,0 +1,21 @@
+.dialog__actions {
+    display: flex;
+    gap: 20px;
+
+    button {
+        cursor: pointer;
+        padding: .5rem 1.5rem;
+        border-radius: .3rem;
+        border: none;
+        color: white;
+        font-weight: 500;
+    }
+
+    .actions__cancelar {
+        background-color: red;
+    }
+
+    .actions__confirmar {
+        background-color: green;
+    }
+}

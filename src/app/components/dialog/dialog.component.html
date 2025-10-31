@@ -1,0 +1,10 @@
+<h2 mat-dialog-title>Deletar produto</h2>
+
+<mat-dialog-content>
+    Gostaria de deletar esse produto ?
+</mat-dialog-content>
+
+<mat-dialog-actions class="dialog__actions">
+    <button (click)="cancelar()" class="actions__cancelar">Não</button>
+    <button (click)="deletarProduto()" class="actions__confirmar">Sim</button>
+</mat-dialog-actions>

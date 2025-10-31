@@ -1,0 +1,37 @@
+.card {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 30px;
+    background-color: #050A11;
+    padding: 1rem 1.5rem;
+    border: 1px solid rgba(128, 128, 128, 0.2);
+    border-radius: 1rem;
+    transition: transform, .5s ease;
+    min-width: 220px;
+
+    &:hover {
+        transform: translateY(-5px);
+    }
+
+    .card__imagem {
+        padding: .8rem;
+        border-radius: 1rem;
+
+        img {
+            width: 25px;
+        }
+    }
+
+    .rosa {
+        background: linear-gradient(120deg, #8f35b0, #e164b9);
+    }
+
+    .azul {
+        background: linear-gradient(120deg, #3589F2, #0CAFD8);
+    }
+
+    .verde {
+        background: linear-gradient(120deg, #1FC362, #12BA7D);
+    }
+}

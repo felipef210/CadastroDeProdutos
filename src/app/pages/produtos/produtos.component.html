@@ -1,0 +1,33 @@
+<header class="cabecalho">
+    <h1 class="cabecalho__titulo">Meus Produtos</h1>
+
+    <nav class="cabecalho__nav">
+        <ul>
+            <li><a routerLink="/" class="underline">Home</a></li>
+            <li>
+                <a class="nav__novoProduto" routerLink="/cria-produtos">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24">
+                    <path fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.5" d="M12 17V7m-5 5h10"/>
+                </svg>
+                Novo Produto
+                </a>
+            </li>
+        </ul>
+    </nav>
+</header>
+
+<main class="principal">
+    <section class="principal__cards">
+        <app-card textoCard="Total de produtos"  caminhoImagem="box-outline.png" background="rosa"></app-card>
+        <app-card textoCard="Estoque total" caminhoImagem="stats.png" background="azul"></app-card>
+        <app-card textoCard="Valor total" caminhoImagem="stars.png" background="verde"></app-card>
+    </section>
+
+    <section class="principal__filtro">
+        <app-filtro-produto (filtroChange)="filtrarProdutos($event)"></app-filtro-produto>
+    </section>
+
+    <section class="principal__lista">
+        <app-lista-produtos [filtro]="filtro"></app-lista-produtos>
+    </section>
+</main>

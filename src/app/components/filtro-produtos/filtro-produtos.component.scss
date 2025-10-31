@@ -1,0 +1,27 @@
+.container {
+    background-color: #050A11;
+    padding: 1.5rem;
+    border-radius: 1rem;
+
+    .container__filtro {
+        box-sizing: border-box;
+        width: 100%;
+        background-color: black;
+        background-image: url('../../../../public/search.png');
+        background-repeat: no-repeat;
+        background-position: 15px center;
+        background-size: 25px;
+        border: none;
+        border-radius: .5rem;
+        padding: .7rem 3rem;
+        color: white;
+
+        &:focus {
+            outline: none;
+        }
+
+        &::placeholder {
+            color: #94A3B8;
+        }
+    }
+}

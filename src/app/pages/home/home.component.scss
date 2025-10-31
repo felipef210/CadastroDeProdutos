@@ -1,0 +1,75 @@
+.home-container {
+    min-height: 100vh;
+    background: url("../../../../public/fundo-home.png");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+
+    .home-container__titulo {
+        color: white;
+        text-align: center;
+        font-size: 4rem;
+
+        .titulo__texto-destaque {
+            background: linear-gradient(20deg, #3878E1, #B85DE7);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+    }
+
+    .home-container__h3 {
+        color: gray;
+        margin-bottom: 1.5rem;
+    }
+
+    .home-container__botao {
+        display: flex;
+        align-items: center;
+        gap: 3px;
+        text-decoration: none;
+        background: linear-gradient(to right, #B85DE7, #3878E1);
+        padding: .8rem 1.5rem;
+        color: white;
+        font-size: 1.2rem;
+        font-weight: 600;
+        border-radius: .5rem;
+        box-shadow: 0 0 0 0 rgba(184, 93, 231, 0.7);
+        animation: piscar 2s infinite;
+        transition: box-shadow 0.3s ease,;
+    }
+
+    .home-container__botao svg {
+        transition: transform 0.3s ease;
+    }
+
+    .home-container__botao:hover svg {
+        transform: translateX(4px);
+    }
+
+    @keyframes piscar {
+        0%, 50%, 100% {
+            box-shadow: 0 0 10px 10px rgba(184, 93, 231, 0.3);
+        }
+        25%, 75% {
+            box-shadow: 0 0 10px 10px rgba(184, 93, 231, 0);
+        }
+    }
+}
+
+@media screen and (max-width: 700px) {
+    .home-container__titulo {
+        font-size: 2.5rem !important;
+        margin: 0 1rem;
+    }
+
+    .home-container__h3 {
+        font-size: 1rem;
+        text-align: center;
+        margin: 0 1rem;
+    }
+}
